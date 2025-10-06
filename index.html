@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoritmos y Programación - Teoría Completa</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #ffbe0b;
+            --info: #7209b7;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .timer {
+            background-color: var(--accent);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 15px 0;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .class-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .class-section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .section-title {
+            color: var(--primary);
+            border-bottom: 3px solid var(--success);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .activity {
+            background-color: var(--light);
+            border-left: 5px solid var(--warning);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .theory-deep {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-left: 5px solid var(--info);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .practical-activity {
+            background-color: #e8f4fd;
+            border-left: 5px solid var(--success);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .concept-box {
+            background: linear-gradient(135deg, #4cc9f0, #4361ee);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .theory-box {
+            background: linear-gradient(135deg, var(--info), #b5179e);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .example {
+            background-color: #fff9db;
+            border: 1px dashed var(--warning);
+            padding: 18px;
+            border-radius: 10px;
+            margin: 18px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .analogy {
+            background-color: #e7f5ff;
+            border: 2px solid var(--success);
+            padding: 18px;
+            border-radius: 10px;
+            margin: 18px 0;
+            font-style: italic;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 12px 8px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: scale(1.05);
+        }
+        
+        .interactive-element {
+            background-color: white;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .code-block {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 18px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+        
+        .progress-step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+        
+        .progress-step:not(:last-child):after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            right: -50%;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+            z-index: 1;
+        }
+        
+        .step-circle {
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .resources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .resource-card {
+            flex: 1;
+            min-width: 200px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .teacher-tip {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 2px solid var(--warning);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            position: relative;
+        }
+        
+        .teacher-tip:before {
+            content: "💡 CONSEJO PARA EL PROFESOR";
+            display: block;
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .common-errors {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            border: 2px solid #dc3545;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .common-errors:before {
+            content: "⚠️ ERRORES COMUNES";
+            display: block;
+            font-weight: bold;
+            color: #721c24;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* Estilos para diagramas */
+        .diagram-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin: 25px 0;
+        }
+        
+        .diagram {
+            flex: 1;
+            min-width: 320px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 1px solid #e1e5e9;
+        }
+        
+        .diagram-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--success);
+        }
+        
+        .flowchart-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 280px;
+        }
+        
+        .flowchart {
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        @media (max-width: 768px) {
+            .progress-container {
+                flex-direction: column;
+            }
+            
+            .progress-step:not(:last-child):after {
+                display: none;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .diagram-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Algoritmos y Programación - Teoría Completa</h1>
+            <p class="subtitle">Guía detallada para entender y explicar los conceptos fundamentales</p>
+            <div class="timer">Duración: 2 partes de 40 minutos cada una</div>
+        </header>
+        
+        <section id="parte1" class="class-section">
+            <h2 class="section-title"><i class="fas fa-brain"></i> Parte 1: Teoría Profunda - Entendiendo los Algoritmos</h2>
+            
+            <div class="concept-box">
+                <h3>📚 Objetivos de Aprendizaje</h3>
+                <p>Al final de esta clase, los estudiantes podrán:</p>
+                <ul>
+                    <li>Definir qué es un algoritmo y reconocer sus características</li>
+                    <li>Identificar y aplicar las 4 estructuras de control fundamentales</li>
+                    <li>Crear algoritmos simples para resolver problemas cotidianos</li>
+                    <li>Reconocer algoritmos en aplicaciones que usan diariamente</li>
+                </ul>
+            </div>
+
+            <!-- CONCEPTO FUNDAMENTAL: ALGORITMOS -->
+            <div class="theory-deep">
+                <h3>🧠 ¿Qué es realmente un ALGORITMO?</h3>
+                
+                <div class="analogy">
+                    <strong>Analogía:</strong> Un algoritmo es como la receta para hacer una torta. 
+                    Tiene ingredientes (datos de entrada), pasos específicos (procesamiento) 
+                    y un resultado final (la torta hecha).
+                </div>
+
+                <h4>Definición Técnica:</h4>
+                <p>Un algoritmo es una <strong>secuencia finita de instrucciones bien definidas</strong> 
+                que, ejecutadas en un orden específico, permiten resolver un problema o realizar una tarea.</p>
+
+                <h4>Características ESENCIALES de todo algoritmo:</h4>
+                <div class="example">
+                    <strong>1. PRECISIÓN:</strong> Cada instrucción debe ser clara y no ambigua<br>
+                    <strong>2. ENTRADA:</strong> Recibe datos o información<br>
+                    <strong>3. SALIDA:</strong> Produce un resultado<br>
+                    <strong>4. FINITUD:</strong> Debe terminar en algún momento<br>
+                    <strong>5. EFECTIVIDAD:</strong> Cada paso debe ser ejecutable<br>
+                    <strong>6. DETERMINISMO:</strong> Mismas entradas = mismos resultados
+                </div>
+
+                <div class="teacher-tip">
+                    <strong>Ejemplo para explicar:</strong> "Preparar un sándwich"<br>
+                    - <strong>Entrada:</strong> Pan, jamón, queso<br>
+                    - <strong>Proceso:</strong> Los pasos para armarlo<br>
+                    - <strong>Salida:</strong> El sándwich listo para comer<br>
+                    ¡Pregunta a los estudiantes: ¿Qué pasaría si un paso no es claro?
+                </div>
+
+                <div class="common-errors">
+                    <strong>Conceptos erróneos comunes:</strong><br>
+                    • "Los algoritmos son solo para computadoras" → Falso, usamos algoritmos todo el tiempo<br>
+                    • "Un algoritmo debe ser perfecto" → Falso, puede mejorarse iterativamente<br>
+                    • "Solo los programadores usan algoritmos" → Falso, todos los usamos diariamente
+                </div>
+            </div>
+
+            <!-- ESTRUCTURA SECUENCIAL PROFUNDA -->
+            <div class="theory-deep">
+                <h3>🔢 Estructura SECUENCIAL - El Orden es Fundamental</h3>
+                
+                <h4>¿Qué es?</h4>
+                <p>Es la estructura más básica donde las instrucciones se ejecutan <strong>una después de otra</strong>, 
+                en el orden exacto en que están escritas.</p>
+
+                <h4>¿Cómo funciona internamente?</h4>
+                <p>La computadora tiene un "contador de programa" que va señalando qué instrucción ejecutar a continuación. 
+                Después de cada instrucción, este contador avanza automáticamente a la siguiente.</p>
+
+                <div class="example">
+                    <strong>Ejemplo técnico - Preparar café:</strong><br>
+                    1. CALENTAR_AGUA()<br>
+                    2. PONER_CAFE_EN_FILTRO()<br>
+                    3. COLOCAR_FILTRO_EN_CAFETERA()<br>
+                    4. VERTER_AGUA_CALIENTE()<br>
+                    5. ESPERAR(3_MINUTOS)<br>
+                    6. SERVIR_CAFE()
+                </div>
+
+                <h4>¿Por qué el orden es importante?</h4>
+                <ul>
+                    <li><strong>Causa-efecto:</strong> Algunas acciones dependen de que otras se completen primero</li>
+                    <li><strong>Dependencias:</strong> No puedes servir el café antes de prepararlo</li>
+                    <li><strong>Eficiencia:</strong> El orden correcto ahorra tiempo y recursos</li>
+                </ul>
+
+                <div class="teacher-tip">
+                    <strong>Actividad de demostración:</strong> Pide a un estudiante que siga instrucciones 
+                    desordenadas para atarse los cordones. Luego muestra el orden correcto. 
+                    ¡Así ven por qué la secuencia importa!
+                </div>
+            </div>
+
+            <!-- ESTRUCTURA CONDICIONAL PROFUNDA -->
+            <div class="theory-deep">
+                <h3>🤔 Estructura CONDICIONAL - Tomando Decisiones</h3>
+                
+                <h4>¿Qué es?</h4>
+                <p>Permite que el programa <strong>tome diferentes caminos</strong> según si una condición es verdadera o falsa.</p>
+
+                <h4>Componentes clave:</h4>
+                <div class="code-block">
+                    SI (condición) ENTONCES<br>
+                    &nbsp;&nbsp;// Bloque de instrucciones si la condición es VERDADERA<br>
+                    SI NO<br>
+                    &nbsp;&nbsp;// Bloque de instrucciones si la condición es FALSA<br>
+                    FIN SI
+                </div>
+
+                <h4>Tipos de condiciones:</h4>
+                <div class="example">
+                    <strong>Condiciones simples:</strong> ¿Está lloviendo?<br>
+                    <strong>Condiciones compuestas:</strong> ¿Está lloviendo Y tengo paraguas?<br>
+                    <strong>Condiciones múltiples:</strong> SI (condición1) ENTONCES ... SI NO SI (condición2) ENTONCES ...
+                </div>
+
+                <h4>¿Cómo evalúa la computadora?</h4>
+                <p>La computadora evalúa la condición como una <strong>expresión booleana</strong> 
+                (solo puede ser VERDADERO o FALSO). Según el resultado, salta a ejecutar un bloque u otro.</p>
+
+                <div class="analogy">
+                    <strong>Analogía:</strong> Es como llegar a una bifurcación en el camino. 
+                    Si el letrero dice "Ciudad A →", tomas ese camino. Si no, tomas el otro.
+                </div>
+
+                <div class="teacher-tip">
+                    <strong>Ejercicio práctico:</strong> "El semáforo inteligente"<br>
+                    Pide a los estudiantes que programen un semáforo que:<br>
+                    - Se ponga rojo si viene una ambulancia<br>
+                    - Se mantenga verde si no hay peatones<br>
+                    - Se ponga amarillo si está por cambiar
+                </div>
+            </div>
+
+            <!-- ESTRUCTURA REPETITIVA PROFUNDA -->
+            <div class="theory-deep">
+                <h3>🔄 Estructura REPETITIVA - Cuando hay que hacerlo varias veces</h3>
+                
+                <h4>¿Qué es?</h4>
+                <p>Permite <strong>ejecutar un bloque de código múltiples veces</strong> mientras se cumpla una condición.</p>
+
+                <h4>Tipos de ciclos:</h4>
+                <div class="code-block">
+                    <strong>1. MIENTRAS (condición) HACER</strong><br>
+                    &nbsp;&nbsp;// Instrucciones a repetir<br>
+                    FIN MIENTRAS<br><br>
+                    
+                    <strong>2. REPETIR</strong><br>
+                    &nbsp;&nbsp;// Instrucciones a repetir<br>
+                    MIENTRAS (condición)<br><br>
+                    
+                    <strong>3. PARA contador DESDE inicio HASTA fin HACER</strong><br>
+                    &nbsp;&nbsp;// Instrucciones a repetir<br>
+                    FIN PARA
+                </div>
+
+                <h4>¿Cuál es la diferencia?</h4>
+                <ul>
+                    <li><strong>MIENTRAS:</strong> Verifica la condición ANTES de ejecutar</li>
+                    <li><strong>REPETIR:</strong> Ejecuta al menos una vez, luego verifica</li>
+                    <li><strong>PARA:</strong> Se sabe exactamente cuántas veces se repetirá</li>
+                </ul>
+
+                <h4>El peligro de los ciclos infinitos:</h4>
+                <div class="common-errors">
+                    <strong>¡CUIDADO!</strong> Si la condición nunca se hace falsa, el ciclo se ejecuta para siempre.<br>
+                    Ejemplo: MIENTRAS (1 = 1) HACER ... → ¡Nunca termina!
+                </div>
+
+                <div class="analogy">
+                    <strong>Analogía:</strong> Es como lavar platos. Repites "lavar plato" 
+                    MIENTRAS haya platos sucios. Cuando no quedan más, terminas.
+                </div>
+
+                <div class="teacher-tip">
+                    <strong>Demostración visual:</strong> Usa estudiantes para representar un ciclo.<br>
+                    Un estudiante es el "contador", otro la "condición" y otros ejecutan las acciones. 
+                    Muestra qué pasa si la condición nunca cambia.
+                </div>
+            </div>
+
+            <!-- ESTRUCTURA DE EVENTOS PROFUNDA -->
+            <div class="theory-deep">
+                <h3>🎯 Estructura de EVENTOS - Reaccionando al mundo exterior</h3>
+                
+                <h4>¿Qué es?</h4>
+                <p>El programa <strong>espera y reacciona</strong> a acciones externas del usuario o del sistema.</p>
+
+                <h4>¿Cómo funciona?</h4>
+                <p>En lugar de ejecutar instrucciones en secuencia, el programa queda en un estado de "espera" 
+                hasta que ocurre un evento específico, entonces ejecuta el código asociado a ese evento.</p>
+
+                <div class="code-block">
+                    <strong>CUANDO ocurre (evento) ENTONCES</strong><br>
+                    &nbsp;&nbsp;// Código que se ejecuta cuando ocurre el evento<br>
+                    FIN CUANDO
+                </div>
+
+                <h4>Tipos comunes de eventos:</h4>
+                <div class="example">
+                    <strong>Eventos de interfaz:</strong> clic_del_ratón, tecla_presionada, toque_pantalla<br>
+                    <strong>Eventos de tiempo:</strong> temporizador, alarma<br>
+                    <strong>Eventos del sistema:</strong> llegada_de_mensaje, cambio_de_archivo<br>
+                    <strong>Eventos de red:</strong> datos_recibidos, conexión_establecida
+                </div>
+
+                <h4>Programación reactiva vs secuencial:</h4>
+                <ul>
+                    <li><strong>Secuencial:</strong> El programa controla el flujo</li>
+                    <li><strong>Reactiva:</strong> Los eventos controlan el flujo</li>
+                </ul>
+
+                <div class="analogy">
+                    <strong>Analogía:</strong> Es como un portero de edificio. No hace nada hasta que 
+                    alguien toca el timbre (evento), entonces abre la puerta (acción).
+                </div>
+
+                <div class="teacher-tip">
+                    <strong>Ejemplo real:</strong> Muestra cómo funcionan los videojuegos.<br>
+                    El juego está "esperando" que:<br>
+                    - Presiones una tecla → el personaje se mueve<br>
+                    - Hagas clic → dispara<br>
+                    - Pase el tiempo → cambia el día a noche
+                </div>
+            </div>
+
+            <!-- VARIABLES Y DATOS PROFUNDO -->
+            <div class="theory-deep">
+                <h3>💾 Variables y Tipos de Datos - La memoria del programa</h3>
+                
+                <h4>¿Qué son las variables?</h4>
+                <p>Son como <strong>cajas con etiquetas</strong> donde guardamos información que puede cambiar durante la ejecución del programa.</p>
+
+                <h4>Características de las variables:</h4>
+                <div class="example">
+                    <strong>Nombre:</strong> Identificador único (ej: edad, nombre, puntaje)<br>
+                    <strong>Tipo:</strong> Qué tipo de dato guarda (texto, número, sí/no)<br>
+                    <strong>Valor:</strong> La información actual guardada en la variable<br>
+                    <strong>Alcance:</strong> Dónde puede usarse la variable
+                </div>
+
+                <h4>Tipos de datos fundamentales:</h4>
+                <div class="code-block">
+                    <strong>TEXTO (String):</strong> "Hola", "Juan", "Aprobado"<br>
+                    <strong>NÚMEROS ENTEROS (Integer):</strong> 13, 100, -5<br>
+                    <strong>NÚMEROS DECIMALES (Float):</strong> 3.14, 2.50, -0.5<br>
+                    <strong>BOOLEANOS (Boolean):</strong> verdadero, falso<br>
+                    <strong>LISTAS (Array):</strong> [1, 2, 3], ["rojo", "verde", "azul"]
+                </div>
+
+                <h4>Operaciones con variables:</h4>
+                <ul>
+                    <li><strong>Asignación:</strong> edad = 13</li>
+                    <li><strong>Lectura:</strong> mostrar(edad)</li>
+                    <li><strong>Modificación:</strong> edad = edad + 1</li>
+                    <li><strong>Comparación:</strong> SI (edad >= 18) ENTONCES ...</li>
+                </ul>
+
+                <div class="teacher-tip">
+                    <strong>Ejercicio práctico:</strong> "El contador de puntos"<br>
+                    Crea variables para:<br>
+                    - puntaje (empieza en 0)<br>
+                    - vidas (empieza en 3)<br>
+                    - nivel (empieza en 1)<br>
+                    Muestra cómo cambian durante el "juego"
+                </div>
+            </div>
+        </section>
+
+        <!-- PARTE PRÁCTICA CON EXPLICACIONES DETALLADAS -->
+        <section id="parte2" class="class-section">
+            <h2 class="section-title"><i class="fas fa-hands"></i> Parte 2: Práctica Guiada - Aplicando la Teoría</h2>
+            
+            <div class="concept-box">
+                <h3>🎯 Metodología de Enseñanza</h3>
+                <p><strong>Enfoque por descubrimiento guiado:</strong> Los estudiantes aprenden mejor cuando 
+                descubren los conceptos por sí mismos, con tu orientación experta.</p>
+            </div>
+
+            <div class="practical-activity">
+                <h4><i class="fas fa-lightbulb"></i> Actividad 1: Análisis de Algoritmos Cotidianos (15 min)</h4>
+                
+                <h5>Objetivo pedagógico:</h5>
+                <p>Que los estudiantes reconozcan algoritmos en situaciones de la vida real y 
+                comprendan que ya piensan algorítmicamente.</p>
+
+                <div class="teacher-tip">
+                    <strong>Guía de discusión - Preguntas clave:</strong><br>
+                    • "¿Qué pasos sigues para subir una foto a Instagram?"<br>
+                    • "¿Cómo decides qué ver en Netflix?"<br>
+                    • "¿Qué hace TikTok para decidir qué videos mostrarte?"<br>
+                    • "¿Cómo funciona el algoritmo de YouTube para recomendaciones?"
+                </div>
+
+                <div class="example">
+                    <strong>Ejemplo detallado - Subir una story a Instagram:</strong><br>
+                    1. ABRIR_INSTAGRAM()<br>
+                    2. TOCAR_BOTON_CAMARA()<br>
+                    3. SI (quiero_tomar_foto) ENTONCES<br>
+                    &nbsp;&nbsp;&nbsp;4. TOMAR_FOTO()<br>
+                    &nbsp;&nbsp;SI NO<br>
+                    &nbsp;&nbsp;&nbsp;5. ELEGIR_DE_GALERIA()<br>
+                    &nbsp;&nbsp;FIN SI<br>
+                    6. APLICAR_FILTRO()<br>
+                    7. ESCRIBIR_TEXTO()<br>
+                    8. TOCAR_BOTON_COMPARTIR()<br>
+                    9. ELEGIR_SEGUIDORES()<br>
+                    10. CONFIRMAR_ENVIO()
+                </div>
+
+                <h5>Conceptos a destacar:</h5>
+                <ul>
+                    <li><strong>Secuencia:</strong> Los pasos tienen un orden lógico</li>
+                    <li><strong>Decisiones:</strong> Elegir entre foto nueva o de galería</li>
+                    <li><strong>Eventos:</strong> Reaccionar a toques en la pantalla</li>
+                </ul>
+            </div>
+
+            <div class="practical-activity">
+                <h4><i class="fas fa-users"></i> Actividad 2: Diseño de Algoritmos en Grupo (20 min)</h4>
+                
+                <h5>Preparación para el profesor:</h5>
+                <p>Divide la clase en grupos de 3-4 estudiantes. Asigna un problema diferente a cada grupo.</p>
+
+                <div class="interactive-element">
+                    <h5>Problema A: "Algoritmo para hacer la tarea"</h5>
+                    <p><strong>Puntos de enseñanza:</strong></p>
+                    <ul>
+                        <li>Identificar la secuencia natural de pasos</li>
+                        <li>Reconocer decisiones (¿qué materia hacer primero?)</li>
+                        <li>Incluir repeticiones (revisar, corregir)</li>
+                        <li>Considerar eventos (cuando suena el timbre)</li>
+                    </ul>
+                    
+                    <div class="teacher-tip">
+                        <strong>Guía de corrección - Buscar:</strong><br>
+                        ✓ ¿Tiene un inicio y fin claro?<br>
+                        ✓ ¿Incluye al menos una decisión?<br>
+                        ✓ ¿Menciona repeticiones si son necesarias?<br>
+                        ✓ ¿Es específico y sin ambigüedades?
+                    </div>
+                </div>
+
+                <div class="interactive-element">
+                    <h5>Problema B: "Algoritmo para un videojuego simple"</h5>
+                    <p><strong>Conceptos avanzados a introducir:</strong></p>
+                    <ul>
+                        <li><strong>Variables:</strong> vidas, puntaje, nivel</li>
+                        <li><strong>Ciclo principal:</strong> MIENTRAS (vidas > 0)</li>
+                        <li><strong>Eventos:</strong> tecla_presionada, colisión</li>
+                        <li><strong>Condiciones complejas:</strong> SI (puntaje >= 100) Y (nivel < 5)</li>
+                    </ul>
+
+                    <div class="code-block">
+                        <strong>Estructura típica de un juego:</strong><br>
+                        INICIAR_JUEGO()<br>
+                        vidas = 3<br>
+                        puntaje = 0<br>
+                        MIENTRAS (vidas > 0) HACER<br>
+                        &nbsp;&nbsp;ESPERAR_EVENTOS()<br>
+                        &nbsp;&nbsp;SI (tecla_presionada) ENTONCES MOVER_PERSONAJE()<br>
+                        &nbsp;&nbsp;SI (colisión_con_moneda) ENTONCES puntaje = puntaje + 10<br>
+                        &nbsp;&nbsp;SI (colisión_con_enemigo) ENTONCES vidas = vidas - 1<br>
+                        FIN MIENTRAS<br>
+                        MOSTRAR_GAME_OVER()
+                    </div>
+                </div>
+            </div>
+
+            <div class="practical-activity">
+                <h4><i class="fas fa-chalkboard-teacher"></i> Actividad 3: Puesta en Común y Reflexión (5 min)</h4>
+                
+                <h5>Objetivo metacognitivo:</h5>
+                <p>Que los estudiantes reflexionen sobre su propio proceso de aprendizaje y 
+                reconozcan la utilidad del pensamiento algorítmico.</p>
+
+                <div class="teacher-tip">
+                    <strong>Preguntas para la reflexión grupal:</strong><br>
+                    • "¿Qué fue lo más difícil de diseñar el algoritmo?"<br>
+                    • "¿En qué se parecen todos los algoritmos que crearon?"<br>
+                    • "¿Dónde más en su vida podrían usar este tipo de pensamiento?"<br>
+                    • "¿Cómo les ayudaría pensar así para resolver problemas?"
+                </div>
+
+                <div class="theory-box">
+                    <h4>Conclusión de la Clase</h4>
+                    <p><strong>Mensaje clave:</strong> "El pensamiento algorítmico no es solo para programadores. 
+                    Es una herramienta poderosa para organizar ideas, resolver problemas y entender el mundo digital que nos rodea. 
+                    ¡Todos pueden ser programadores en su manera de pensar!"</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="class-section">
+            <h2 class="section-title"><i class="fas fa-toolbox"></i> Recursos Pedagógicos para el Profesor</h2>
+            
+            <div class="resources">
+                <div class="resource-card">
+                    <i class="fas fa-book fa-2x" style="color: var(--accent);"></i>
+                    <h4>Conceptos Clave</h4>
+                    <p>Algoritmo, secuencia, condición, ciclo, evento, variable</p>
+                </div>
+                
+                <div class="resource-card">
+                    <i class="fas fa-bug fa-2x" style="color: var(--primary);"></i>
+                    <h4>Errores Comunes</h4>
+                    <p>Órden incorrecto, condiciones mal planteadas, ciclos infinitos</p>
+                </div>
+                
+                <div class="resource-card">
+                    <i class="fas fa-graduation-cap fa-2x" style="color: var(--success);"></i>
+                    <h4>Evaluación</h4>
+                    <p>Comprensión conceptual, aplicación práctica, trabajo en equipo</p>
+                </div>
+                
+                <div class="resource-card">
+                    <i class="fas fa-mobile-alt fa-2x" style="color: var(--info);"></i>
+                    <h4>Ejemplos Reales</h4>
+                    <p>Redes sociales, videojuegos, apps de delivery, asistentes virtuales</p>
+                </div>
+            </div>
+            
+            <div class="activity">
+                <h3>Rúbrica de Evaluación Detallada</h3>
+                <div class="example">
+                    <strong>EXCELENTE (5 puntos):</strong> Crea algoritmos completos con secuencia lógica, 
+                    decisiones apropiadas, repeticiones cuando son necesarias y manejo básico de variables.<br><br>
+                    
+                    <strong>BUENO (4 puntos):</strong> Diseña algoritmos funcionales con secuencia correcta 
+                    y algunas decisiones, pero omite repeticiones o variables.<br><br>
+                    
+                    <strong>SUFICIENTE (3 puntos):</strong> Sigue la secuencia básica pero con ambigüedades 
+                    y pocas decisiones. No incluye repeticiones.<br><br>
+                    
+                    <strong>EN DESARROLLO (2 puntos):</strong> Lista pasos desorganizados sin estructura clara.
+                </div>
+            </div>
+
+            <div class="teacher-tip">
+                <strong>Consejo final:</strong> Recuerda que el objetivo no es que memoricen definiciones, 
+                sino que desarrollen el pensamiento computacional. Celebra los intentos, corrige con amabilidad 
+                y conecta siempre los conceptos con ejemplos de su vida diaria.
+            </div>
+        </section>
+        
+        <footer>
+            <p>Clase de Tecnología - Algoritmos y Programación | Teoría Completa para Profesores</p>
+            <p>Diseñado para una comprensión profunda y explicación efectiva a estudiantes de 13 años</p>
+        </footer>
+    </div>
+
+    <script>
+        // Funciones para los botones interactivos
+        function showGameExamples() {
+            alert("EJEMPLOS AVANZADOS DE ALGORITMOS COTIDIANOS:\n\n" +
+                  "📱 ALGORITMO DE TIKTOK:\n" +
+                  "1. ANALIZAR videos que te gustan\n" +
+                  "2. IDENTIFICAR patrones (música, temas, creadores)\n" +
+                  "3. BUSCAR videos similares\n" +
+                  "4. MOSTRAR en tu feed\n" +
+                  "5. SI te detienes en un video ENTONCES mostrar más así\n\n" +
+                  
+                  "🎮 ALGORITMO DE VIDEOJUEGO:\n" +
+                  "1. INICIAR nivel\n" +
+                  "2. MIENTRAS (vidas > 0) HACER\n" +
+                  "   3. DETECTAR controles del jugador\n" +
+                  "   4. ACTUALIZAR posición de personajes\n" +
+                  "   5. VERIFICAR colisiones\n" +
+                  "   6. ACTUALIZAR puntaje\n" +
+                  "7. FIN MIENTRAS\n" +
+                  "8. MOSTRAR pantalla de game over");
+        }
+        
+        function showCleaningSolution() {
+            alert("SOLUCIÓN DETALLADA - ALGORITMO DE LIMPIEZA:\n\n" +
+                  "VARIABLES:\n" +
+                  "habitacion_limpia = falso\n" +
+                  "polvo_en_muebles = verdadero\n" +
+                  "piso_sucio = verdadero\n\n" +
+                  
+                  "ALGORITMO:\n" +
+                  "1. ENTRAR(habitacion)\n" +
+                  "2. MIENTRAS (polvo_en_muebles = verdadero) HACER\n" +
+                  "   3. PARA cada mueble EN habitacion HACER\n" +
+                  "       4. SI (mueble.tiene_polvo()) ENTONCES\n" +
+                  "           5. LIMPIAR(mueble)\n" +
+                  "       6. FIN SI\n" +
+                  "   7. FIN PARA\n" +
+                  "   8. polvo_en_muebles = VERIFICAR_SI_HAY_POLVO()\n" +
+                  "9. FIN MIENTRAS\n" +
+                  "10. BARRER(piso)\n" +
+                  "11. FREGAR(piso)\n" +
+                  "12. habitacion_limpia = verdadero\n" +
+                  "13. SALIR(habitacion)\n\n" +
+                  
+                  "💡 PUNTOS DE ENSEÑANZA:\n" +
+                  "• Uso de variables booleanas\n" +
+                  "• Ciclo MIENTRAS con condición\n" +
+                  "• Ciclo PARA para recorrer elementos\n" +
+                  "• Actualización de variables");
+        }
+        
+        function showBreakfastSolution() {
+            alert("SOLUCIÓN DETALLADA - ALGORITMO DE DESAYUNO:\n\n" +
+                  "VARIABLES:\n" +
+                  "hambre = verdadero\n" +
+                  "comida_preparada = falso\n" +
+                  "tipo_desayuno = \"cereal\"\n\n" +
+                  
+                  "ALGORITMO:\n" +
+                  "1. DESPERTAR()\n" +
+                  "2. IR(cocina)\n" +
+                  "3. SI (hay_leche = verdadero) Y (hay_cereal = verdadero) ENTONCES\n" +
+                  "   4. tipo_desayuno = \"cereal\"\n" +
+                  "   5. PREPARAR_CEREAL()\n" +
+                  "6. SI NO SI (hay_pan = verdadero) ENTONCES\n" +
+                  "   7. tipo_desayuno = \"tostadas\"\n" +
+                  "   8. HACER_TOSTADAS()\n" +
+                  "9. SI NO\n" +
+                  "   10. tipo_desayuno = \"fruta\"\n" +
+                  "   11. PREPARAR_FRUTA()\n" +
+                  "12. FIN SI\n" +
+                  "13. comida_preparada = verdadero\n" +
+                  "14. MIENTRAS (hambre = verdadero) HACER\n" +
+                  "   15. COMER(bocado)\n" +
+                  "   16. hambre = EVALUAR_SI_TENGO_HAMBRE()\n" +
+                  "17. FIN MIENTRAS\n" +
+                  "18. LAVAR_PLATO()\n\n" +
+                  
+                  "💡 CONCEPTOS APLICADOS:\n" +
+                  "• Variables de diferentes tipos\n" +
+                  "• Condiciones múltiples (SI, SI NO SI, SI NO)\n" +
+                  "• Operadores lógicos (Y)\n" +
+                  "• Ciclo con condición cambiante");
+        }
+    </script>
+</body>
+</html>
